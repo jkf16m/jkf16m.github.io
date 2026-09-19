@@ -1,5 +1,9 @@
 # AGENTS.md
 
+## Project Overview
+
+Portfolio site showing real-time LLM spending via OpenRouter. Preact frontend on GitHub Pages, Cloudflare Worker backend.
+
 ## File Self-Documentation
 
 Every file must include a header comment that declares its responsibilities and relationships
@@ -29,3 +33,11 @@ Every new or modified UI component MUST:
 2. Add/update the story file
 3. Run `pnpm storybook` to preview
 4. Get developer approval before merging
+
+## Conventions
+
+- Use `~/` alias for `src/` imports (configured in vite.config.ts)
+- All user-facing text goes through i18n keys (see `src/lib/i18n*.ts`)
+- API calls go through the Cloudflare Worker, never directly to OpenRouter from the client
+- Currency format: USD 6 decimals, MXN 2 decimals
+- Dark theme only, colors defined as CSS variables in `styles.css`

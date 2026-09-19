@@ -1,38 +1,55 @@
-# create-svelte
+# jkf16m.github.io
 
-Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/main/packages/create-svelte).
+Personal portfolio and LLM spending transparency dashboard.
 
-## Creating a project
+## Tech Stack
 
-If you're seeing this, you've probably already done this step. Congrats!
+- **Frontend:** Preact + TypeScript, Tailwind CSS v4, preact-iso (SSR/prerendering)
+- **Backend:** Cloudflare Worker (proxies OpenRouter API)
+- **Deploy:** GitHub Pages (frontend) + Cloudflare (worker)
+- **Build:** Vite
 
-```bash
-# create a new project in the current directory
-npm create svelte@latest
+## Project Structure
 
-# create a new project in my-app
-npm create svelte@latest my-app
+```
+src/
+  main.tsx          Entry point, hydration + prerender
+  App.tsx           Root component, i18n provider
+  Router.tsx        Client-side routes (preact-iso)
+  styles.css        Tailwind theme + global styles
+  home/             Landing page section
+  lib/              Utilities (i18n, api client, currency)
+  shared/           Reusable UI components (Hero, Link, Title)
+
+worker/
+  index.ts          Cloudflare Worker — OpenRouter API proxy
+  wrangler.toml     Worker config + rate limiting
+
+static/             Static assets (favicon)
 ```
 
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Development
 
 ```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+pnpm install
+pnpm dev            # Vite dev server
+pnpm build          # Production build to dist/
 ```
 
-## Building
-
-To create a production version of your app:
+## Worker
 
 ```bash
-npm run build
+cd worker
+npx wrangler dev    # Local worker on :8787
+npx wrangler deploy # Deploy to Cloudflare
 ```
 
-You can preview the production build with `npm run preview`.
+## i18n
 
-> To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
+English (default) and Spanish. Language stored in localStorage, toggled via currency label (USD → EN, MXN → ES).
+
+## Deployment
+
+Push to `main` triggers GitHub Actions:
+- Frontend → GitHub Pages
+- Worker → Cloudflare Workers
