@@ -1,0 +1,44 @@
+/* Harvard ATS stylesheet for builder markdown output.
+   Structure per Harvard FAS Mignone Center template; sizes per Harvard
+   guidance (body 11-12pt, name 13-15pt) and ATS rule (>= 10pt).
+   Page margins are passed to Chromium via pdf_options (md2pdf.js),
+   not via @page, to avoid double-margin conflicts. */
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10pt;
+  line-height: 1.25;
+  color: #000;
+  margin: 0;
+}
+
+p {
+  margin: 0.3em 0;
+}
+
+a {
+  color: #000;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0.1em 0 0.4em 0;
+  padding-left: 1.25em;
+}
+
+li {
+  margin: 0.08em 0;
+}
+
+div {
+  margin: 0;
+}
+
+strong {
+  font-weight: 700;
+}
+
+/* md-to-pdf's default stylesheet leaks spacing onto raw HTML rows */
+div > span {
+  margin: 0;
+}
