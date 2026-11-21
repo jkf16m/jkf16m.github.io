@@ -19,6 +19,8 @@ Quick commands (from this folder):
     python3 generate/main.py            # compile all overlays → dist/
     python3 generate/main.py --check    # validate only
     python3 generate/main.py --regen <stem> --field summary   # sandboxed field regen
+    python3 apps.py register <company> <role> --jd listing.md # new application record
+    python3 apps.py list                # application database index
 
 Never edit PDFs, markdown, or `dist/` — JSON sources only.
 Repo-wide context: `../AGENTS.md`.
