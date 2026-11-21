@@ -9,6 +9,7 @@ import { Home } from "~/features/home";
 import { Projects } from "~/features/projects";
 import { SmallProjects } from "~/features/smallprojects";
 import { EightBallPage } from "~/features/smallprojects/8ball";
+import { Experience } from "~/features/experience";
 
 export function Router() {
   return (
@@ -18,6 +19,7 @@ export function Router() {
         <Route path="/smallprojects" component={SmallProjects} />
         <Route path="/smallprojects/8ball" component={EightBallPage} />
         <Route path="/projects" component={Projects} />
+        <Route path="/experience" component={Experience} />
       </IsoRouter>
     </LocationProvider>
   );
