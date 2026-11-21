@@ -29,6 +29,11 @@ content. CV generation (builder) migrates in; CV data goes to a private repo.
   integrated the portfolio (the contents of our portfolio will be updated,
   alongside the needs of the market)"): the Preact portfolio stays; its
   content is data-driven so the employment system can update it.
+- S7 (verbatim: "one of the core features is to make an mcp or tools, to allow
+  several kind of subagents, for every step on the way"): the employment
+  system exposes its operations as MCP tools so different kinds of subagents
+  can drive every step (register, investigate, question, propose, tailor,
+  publish) with confined, purpose-scoped access.
 
 ## Tasks
 
@@ -46,6 +51,13 @@ content. CV generation (builder) migrates in; CV data goes to a private repo.
   projects with rationale linked to the JD. commit: yes
 - T6 [S4, S6] Portfolio integration: data-driven experience/project content on
   the Preact site fed by the system's records. commit: yes
+- T7 [S7] MCP tool server: dependency-free Python MCP stdio server exposing
+  the employment-system operations (register/list/get/set-status, research,
+  questions, project proposals, shipped, sync-site) with path confinement to
+  the private data repo. commit: yes
+- T8 [S8] Per-step subagent definitions: project agent files (one per step:
+  investigator, interviewer, project-proposer, cv-tailor, publisher) wired to
+  the MCP tools and skills. commit: yes
 
 ## Log
 
@@ -63,3 +75,6 @@ content. CV generation (builder) migrates in; CV data goes to a private repo.
 - L3 (decision): CV data in a separate private repo (privacy — public GitHub
   Pages repo).
 - L4 (decision): keep the Preact portfolio; integrate, don't rewrite.
+- L5 (user, verbatim): "okay for this, I think one of the core features is to
+  make an mcp or tools, to allow several kind of subagents, for every step on
+  the way."
