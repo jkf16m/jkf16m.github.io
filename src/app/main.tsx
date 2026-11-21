@@ -6,7 +6,7 @@
 
 import { hydrate, prerender as ssr } from "preact-iso";
 import { App } from "./App";
-import "./styles.css";
+import "~/styles.css";
 
 if (typeof window !== "undefined") {
   hydrate(<App />);

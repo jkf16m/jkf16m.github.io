@@ -7,7 +7,7 @@
 
 import { ComponentChildren } from "preact";
 import { Link as RouterLink } from "~/shared/Link";
-import { UsageSpan } from "~/home/UsageSpan";
+import { UsageSpan } from "~/shared/UsageSpan";
 import { useI18n } from "~/lib/i18n";
 import type { Currency } from "~/lib/currency";
 

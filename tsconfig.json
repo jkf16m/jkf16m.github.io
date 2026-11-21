@@ -8,7 +8,11 @@
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    // Mirror the `~` alias from vite.config.ts so `tsc --noEmit` resolves it too,
+    // and pull in Vite's client types for `import.meta.env`.
+    "paths": { "~/*": ["./src/*"] },
+    "types": ["vite/client"]
   },
   "include": ["src"]
 }

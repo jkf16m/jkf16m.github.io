@@ -11,6 +11,7 @@ import type { Currency } from "~/lib/currency";
 import { BudgetToggle, BudgetContent } from "./BudgetAccordion";
 import { Philosophy } from "./Philosophy";
 import { Workflow } from "./Workflow";
+import { SmallProjects } from "~/features/smallprojects";
 
 const STORAGE_KEY = "preferred_currency";
 
@@ -29,7 +30,7 @@ export function Home() {
     setCurrency(c);
     try {
       localStorage.setItem(STORAGE_KEY, c);
-    } catch {}
+    } catch { }
   };
 
   return (
@@ -51,6 +52,7 @@ export function Home() {
         <BudgetContent open={budgetOpen} />
         <Philosophy />
         <Workflow />
+        <SmallProjects />
       </article>
     </>
   );

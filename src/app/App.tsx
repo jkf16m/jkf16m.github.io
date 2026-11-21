@@ -6,7 +6,7 @@
 
 import { useState } from "preact/hooks";
 import { Router } from "./Router";
-import { I18nContext, getInitialLocale, storeLocale, type Locale } from "./lib/i18n";
+import { I18nContext, getInitialLocale, storeLocale, type Locale } from "~/lib/i18n";
 
 export function App() {
   const [locale, setLocaleState] = useState<Locale>(getInitialLocale);
@@ -29,5 +29,5 @@ export function App() {
 }
 
 // Import translations inline to avoid circular deps
-import { translations as en } from "./lib/i18n-en";
-import { translations as es } from "./lib/i18n-es";
+import { translations as en } from "~/lib/i18n-en";
+import { translations as es } from "~/lib/i18n-es";
