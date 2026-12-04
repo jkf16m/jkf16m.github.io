@@ -1,0 +1,10 @@
+{
+  "/": {
+    "title": "José Daniel Flores Morales — Fullstack Engineer",
+    "description": "Portfolio of José Daniel Flores Morales: fullstack engineer shipping production systems with React, .NET, Azure, and AI tooling. Projects, skills, and experience."
+  },
+  "/projects": {
+    "title": "Projects — José Daniel Flores Morales",
+    "description": "Public project portfolio: MCP workflow server, spec-driven code generation, a from-scratch coding agent CLI, and game mods built in C# and Java."
+  }
+}

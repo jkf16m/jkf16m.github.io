@@ -1,26 +1,36 @@
 /**
- * Router.tsx — Client-side router
+ * Router.tsx — Client-side router with prerendering support
  *
- * Uses preact-iso for routing with prerendering support.
+ * Defines routes for "/" and "/projects" with a shared top navigation.
+ * Uses plain <a href> links for prerender route discovery.
+ * Dependencies: preact, preact-iso, ~/features/home, ~/features/projects
  */
 
-import { LocationProvider, Router as IsoRouter, Route } from "preact-iso/router";
-import { Home } from "~/features/home";
-import { Projects } from "~/features/projects";
-import { SmallProjects } from "~/features/smallprojects";
-import { EightBallPage } from "~/features/smallprojects/8ball";
-import { Experience } from "~/features/experience";
+import { Router as IsoRouter, Route } from "preact-iso/router";
+import { HomePage } from "~/features/home";
+import { ProjectsPage } from "~/features/projects";
+
+function Nav() {
+  return (
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="/">Home</a></li>
+        <li><a href="/projects">Projects</a></li>
+      </ul>
+    </nav>
+  );
+}
 
 export function Router() {
   return (
-    <LocationProvider>
-      <IsoRouter>
-        <Route path="/" component={Home} />
-        <Route path="/smallprojects" component={SmallProjects} />
-        <Route path="/smallprojects/8ball" component={EightBallPage} />
-        <Route path="/projects" component={Projects} />
-        <Route path="/experience" component={Experience} />
-      </IsoRouter>
-    </LocationProvider>
+    <>
+      <Nav />
+      <main id="main-content">
+        <IsoRouter>
+          <Route path="/" component={HomePage} />
+          <Route path="/projects" component={ProjectsPage} />
+        </IsoRouter>
+      </main>
+    </>
   );
 }

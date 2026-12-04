@@ -1,12 +1,13 @@
 /**
- * main.tsx — Entry point
+ * main.tsx — Application entry point
  *
- * Prerendered HTML with client-side hydration for interactivity.
+ * Prerendered HTML with client-side hydration using preact-iso.
+ * Dependencies: preact, preact-iso, ./styles.css, ./app/App
  */
 
 import { hydrate, prerender as ssr } from "preact-iso";
-import { App } from "./App";
-import "~/styles.css";
+import { App } from "./app/App";
+import "./styles.css";
 
 if (typeof window !== "undefined") {
   hydrate(<App />);

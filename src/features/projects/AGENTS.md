@@ -1,13 +1,22 @@
-# src/features/projects/AGENTS.md
+# AGENTS.md (src/features/projects)
 
-Project case studies feature: detailed, narrative write-ups (problem → approach →
-result) for the projects listed in `src/features/smallprojects/`. This module is
-mounted at `/projects` by `src/app/Router.tsx` and consumes i18n from `~/lib/i18n`.
+Projects page (`/projects`) — full responsive grid of all public projects.
+
+## Components
+
+- `index.tsx` — `ProjectsPage` component. Owns the route `h1` via `Section titleAs="h1"`. Injects `Seo` from `site-meta.json["/projects"]`. Renders a back link (`← Back to home`), then a flat grid of every project in `content.projects` (newest data first) wrapped in `Reveal`, each as `<article>` containing `ProjectCard`. Footer link to GitHub.
+
+## Page styles
+
+- `projects.css` — responsive grid (1/2/3 columns), year group heading styles (not currently used but reserved), project card overrides for grid context (full height, featured left border). Uses design tokens from `src/styles.css`. No horizontal scroll down to 360px.
+
+## Data dependencies
+
+- `~/content` (`content`, `site-meta.json`)
+- `~/shared` (`Section`, `Reveal`, `Seo`, `ProjectCard`)
 
 ## Rules
 
-- May import from `~/shared/` and `~/lib/` only; must not import from other feature modules or `~/app/`.
-- All copy through i18n keys (`~/lib/i18n*`); keep en/es in sync.
-- Case-study entries live in `CASE_STUDIES` in `index.tsx`; add a case study by appending an entry plus its title/description/problem/approach/result keys to both locale files.
-- Status values are constrained (`live` | `in-progress` | `planned`) and map to i18n label keys.
-- UI components here need `.stories.tsx` files (see root AGENTS.md).
+- Page owns the document `h1` (`Section titleAs="h1"` with `eyebrow="Portfolio"`).
+- Grid is flat (no year grouping in current data); `projects.css` reserves `.projects-year-group` styles for future use.
+- CSS lives beside the page (`projects.css`), imported by `index.tsx`.

@@ -1,17 +1,16 @@
 /**
  * vite.config.ts — Vite configuration
  *
- * Minimal config with Preact prerendering for GitHub Pages.
+ * Preact preset with prerendering enabled for GitHub Pages static deployment.
+ * Dependencies: @preact/preset-vite, vite
  */
 
 import { defineConfig } from "vite";
 import preact from "@preact/preset-vite";
-import tailwindcss from "@tailwindcss/vite";
 import path from "node:path";
 
 export default defineConfig({
   plugins: [
-    tailwindcss(),
     preact({
       prerender: { enabled: true },
     }),
@@ -25,4 +24,5 @@ export default defineConfig({
     outDir: "dist",
     emptyOutDir: true,
   },
+  base: "/",
 });

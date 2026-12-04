@@ -1,22 +1,24 @@
 # AGENTS.md (root)
 
-Portfolio site showing real-time LLM spending via OpenRouter. Preact frontend on GitHub Pages, Cloudflare Worker backend.
+Portfolio site — Preact + prerendered static site on GitHub Pages.
 
 ## Module layout
 
 Rules live in nested AGENTS.md files, one per module. Each module's AGENTS.md is
 authoritative for that module; this file only holds repo-wide invariants.
 
-- `src/app/` — application shell and routing
-- `src/features/` — feature modules (pages); may import `~/shared` and `~/lib`, never the reverse
-- `src/shared/` — presentation primitives; must not import from `features/` or `app/`
-- `src/lib/` — i18n, currency, API client
-- `worker/` — Cloudflare Worker backend
+- `src/app/` — application shell, LocationProvider, Router (preact-iso)
+- `src/content/` — typed content (`types.ts`, `index.ts`) + `site-meta.json`
+- `src/features/home/` — home page sections (hero, goals, skills, featured, experience, contact)
+- `src/features/projects/` — projects page (full grid)
+- `src/shared/` — presentation primitives (Section, Card, Tag, Reveal, Seo, ProjectCard)
+- `scripts/prerender-head.mjs` — post-build per-route `<head>` injection
+- `.github/workflows/deploy.yml` — single GitHub Pages deploy job
 
 ## Repo-wide invariants
 
 - Every file has a declarative header comment describing its responsibilities and dependencies.
-- New or modified UI components require a `.stories.tsx` file and developer approval via Storybook (`pnpm storybook`) before merging.
+- New or modified UI components require a `.stories.tsx` file and developer approval via Storybook (`pnpm storybook`) before merging. **Currently suspended:** no Storybook dependency is installed on this branch; the requirement will be reinstated when Storybook is reintroduced.
 - Use `~/` alias for `src/` imports (configured in `vite.config.ts`).
 - Dark theme only; colors are CSS variables in `src/styles.css`.
 

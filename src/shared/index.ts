@@ -1,8 +1,13 @@
 /**
  * shared/index.ts — Shared component exports
+ *
+ * Exports all presentation primitives for use by features and pages.
+ * Dependencies: ./Section, ./Card, ./Tag, ./Reveal, ./Seo, ./ProjectCard
  */
 
-export { Hero } from "./Hero";
-export { UsageSpan } from "./UsageSpan";
-export { Link } from "./Link";
-export { Title } from "./Title";
+export { Section } from "./Section";
+export { Card } from "./Card";
+export { Tag } from "./Tag";
+export { Reveal } from "./Reveal";
+export { Seo } from "./Seo";
+export { ProjectCard } from "./ProjectCard";

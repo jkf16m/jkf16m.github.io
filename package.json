@@ -5,20 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender-head.mjs && node scripts/check-build.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
-    "motion": "^13.2.0",
     "preact": "^10.25.4",
-    "preact-iso": "^2.12.2",
-    "three": "^0.187.0"
+    "preact-iso": "^2.12.2"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.9.4",
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/three": "^0.187.0",
-    "tailwindcss": "^4.3.3",
     "typescript": "^5.8.3",
     "vite": "^6.3.5"
   }

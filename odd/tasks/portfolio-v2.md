@@ -1,0 +1,85 @@
+# Portfolio v2 — full rebuild on a new branch
+
+Branch `feat/portfolio-v2`. New Preact + prerendered static site for GitHub Pages (user site `jkf16m.github.io`, base path `/`). Old site (Cloudflare worker, Three.js, Tailwind, motion) is replaced from scratch.
+
+## Specs
+
+S1. New branch, clean start. Site is rebuilt from scratch on `feat/portfolio-v2`; the previous app tree is not carried over.
+S2. Static + prerendered. Vite + Preact + `preact-iso` router, `@preact/preset-vite` prerendering enabled; the build emits real HTML for every route in `dist/`.
+S3. GitHub Pages deploy. `.github/workflows/deploy.yml` builds and publishes `dist/` via `actions/deploy-pages`. No Cloudflare/worker job, no wrangler, no server dependency.
+S4. Content comes from the CV JSONs (`~/projects/cv/builder/jsons`, plus `base.json`), but not everything is published: "you don't publish everything". Contact handles and public links only; no phone, home address, IDs, dates of birth, salary expectations, or private application data.
+S5. Portfolio must present projects, goals and skills: a hero with name/headline, an about/goals block, a grouped skills block, work experience, and project case cards with stack + highlights.
+S6. Visual direction: "flashy, but not full of useless animations, just a modern website." Dark editorial layout, high-contrast type, gradient accent, hairline borders, bento/grid composition, at most one scroll-reveal animation gate (honoring `prefers-reduced-motion`). No carousels, parallax, cursor followers, or per-element choreography.
+S7. Preact only. Dependencies limited to `preact` and `preact-iso`; plain CSS with design tokens (no Tailwind, no Three.js, no motion library).
+S8. Zero-dependency source hygiene: every file carries a declarative header comment naming its responsibilities and dependencies; `~/` alias resolves to `src/`.
+
+## Design system (authoritative for all writers)
+
+Tokens live in `src/styles.css` `:root`:
+
+```
+--bg:#07080a  --bg-elev:#0d0f13  --bg-card:#11141a  --line:#1e242d
+--text:#e9ecef  --muted:#98a2b3  --accent:#6ee7b7  --accent-2:#7dd3fc  --warn:#fbbf24
+--radius:14px  --maxw:1120px
+--font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif
+--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace
+```
+
+Shared layout primitives (implemented in `src/shared/`, used by pages):
+
+- `Section` — `<section class="section">` with optional eyebrow/title/lede slot layout.
+- `Card` — `class="card"` glassy panel: `--bg-card`, 1px `--line`, radius, hover lifts border to accent at 30% opacity, no transform bounce.
+- `Tag` — mono uppercase pill for stack items.
+- `Reveal` — wraps children, adds `.is-in` once on first intersection; the only animation in the site (opacity + 12px translate, 400ms). Disabled under `prefers-reduced-motion: reduce`.
+- `Section`/`Card`/`Tag`/`Reveal` are exported from `src/shared/index.ts`.
+
+## Content module API (authoritative, fixed before parallel writes)
+
+`src/content/types.ts`:
+
+```ts
+export interface LinkItem { label: string; href: string; kind: "github" | "linkedin" | "email" | "site" | "other" }
+export interface SkillGroup { title: string; items: string[] }
+export interface Project {
+  id: string; name: string; tagline: string; summary: string;
+  stack: string[]; highlights: string[]; links: LinkItem[];
+  year?: string; featured?: boolean;
+}
+export interface Role {
+  company: string; title: string; period: string; location?: string;
+  summary: string; achievements: string[];
+}
+export interface Profile {
+  name: string; headline: string; location: string;
+  summary: string; goals: string[]; links: LinkItem[];
+}
+export interface SiteContent { profile: Profile; skills: SkillGroup[]; projects: Project[]; roles: Role[] }
+```
+
+`src/content/index.ts` exports `const content: SiteContent`.
+
+## Routes
+
+- `/` — hero, about/goals, skills, featured projects (top 3 by `featured`), experience, contact. Prerendered static HTML.
+- `/projects` — full project grid, same cards, grouped by year descending.
+
+## Tasks
+
+| ID | Task | Specs | Route | Commit |
+| --- | --- | --- | --- | --- |
+| T1 | Scaffold: branch tree, deps (`preact`, `preact-iso` only), vite prerender config, `index.html`, `main.tsx`, `App.tsx` shell + router, `styles.css` tokens, deploy workflow, remove old worker/tailwind/three tree | S1,S2,S3,S7,S8 | writer | `feat: scaffold preact prerendered portfolio shell` |
+| T2 | Content module: types + `content` data extracted from CV JSONs with the S4 publish filter | S4,S5 | writer | `feat: add portfolio content module` |
+| T3 | Home page: hero, about/goals, skills, featured projects, experience, contact sections | S5,S6 | writer | `feat: build prerendered home page` |
+| T4 | Projects page: full grid + project card component | S5,S6 | writer | `feat: add projects page` |
+| T5 | Verify: `pnpm build` green, prerendered HTML contains real content per route, no console-visible hydration mismatch, perf sanity (< 40KB JS gzip on `/`) | S2,S7 | verify | — |
+| T6 | README + AGENTS.md module map refresh | S8 | parent | `docs: document portfolio v2 structure` |
+
+## Log
+
+L1 (user, verbatim): "I need you to make a new git branch for this portfolio project, a completely new site from scratch, using github pages, you can check more information about my data in ~/projects/cv/builder/cvs, a bunch of jsons with my data, but you don't publish everything. prepare the portfolio project, my goals, skills... make this portfolio flashy, but not full of useless animations, just a modern website. use subagents strongly, for each task step, to save for tokens as much as possible. So, create the new branch as I told you, and make the github page site from scratch, using preact and prerendering"
+
+L2: The cited data path `~/projects/cv/builder/cvs` does not exist; CV data lives in `~/projects/cv/builder/jsons/*.json` plus `~/projects/cv/builder/base.json`. Content work targets those.
+
+L3 (user, choice UI): uncommitted hero-redesign WIP on `main` discarded before branching — "Discard the WIP". Branch `feat/portfolio-v2` created from `main`.
+
+L4: Storybook `.stories.tsx` requirement from the root AGENTS.md is deferred for this rebuild (no Storybook dependency added); reported as a known deviation, not silently dropped.
