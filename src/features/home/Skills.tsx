@@ -22,9 +22,9 @@ export function Skills({ className = "" }: SkillsProps) {
     <Section
       id="skills"
       className={`skills ${className}`.trim()}
-      eyebrow="Capabilities"
+      eyebrow="Reference"
       title="Technical skills"
-      lede="Grouped by domain; items reflect daily-use proficiency, not exhaustive inventory."
+      lede="Grouped reference of languages, frameworks, and tools by domain — not a pitch, just proficiency."
       aria-labelledby="skills-title"
     >
       <Reveal>
