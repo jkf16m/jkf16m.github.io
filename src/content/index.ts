@@ -261,16 +261,25 @@ export const content: SiteContent = {
     },
     {
       id: "minecraft-depth-difficulty-mod",
-      name: "Minecraft Depth Difficulty Mod",
-      tagline: "Depth-based difficulty scaling mod for Minecraft",
+      name: "Harder Abyss (Minecraft)",
+      tagline: "Depth-based difficulty datapack for Minecraft Java 1.19",
       summary:
-        "A difficulty mod that scales enemy strength and spawning with underground depth, turning exploration into a risk/reward decision. Scaling curves are configurable for players and server admins without code changes.",
-      stack: ["Java", "Minecraft modding"],
+        "A vanilla-friendly Minecraft datapack, not a mod: the deeper you dig, the harder the world gets, layer by layer. Published on Planet Minecraft in June 2022 for Minecraft 1.19, it is built from datapack functions and predicates, keeps the surface calm for builder players, and depends on a shared Whitecat Library datapack (v0.4) instead of duplicating common logic.",
+      stack: ["mcfunction", "Datapack predicates", "Minecraft 1.19"],
       highlights: [
-        "Built a difficulty mod scaling enemy strength and spawning with underground depth, turning exploration into a risk/reward decision.",
-        "Made scaling curves configurable so players and server admins can adjust difficulty pacing without touching code.",
+        "Published on Planet Minecraft as Harder abyss V1.0 — depth-based difficulty with a documented changelog across its first releases.",
+        "Scaled difficulty per underground layer instead of globally, so building near the surface stays peaceful while deep exploration carries the risk.",
+        "Built with vanilla datapack primitives (functions and predicates), so players install it without a mod loader or client-side mods.",
+        "Extracted shared behaviour into a Whitecat Library dependency instead of duplicating it across datapacks.",
       ],
-      links: [],
+      links: [
+        {
+          label: "Planet Minecraft",
+          href: "https://www.planetminecraft.com/data-pack/harder-abyss-depth-based-difficulty/",
+          kind: "site",
+        },
+      ],
+      year: "2022",
       featured: false,
     },
   ],
