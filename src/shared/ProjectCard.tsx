@@ -3,8 +3,10 @@
  *
  * Renders a single project card with name, tagline, summary, year, stack tags,
  * highlight bullets, and external links. The card itself is not a link; the
- * project name links to the first link when present. Featured projects receive
- * a subtle accent left border marker.
+ * project name links to the internal route /projects/${project.id} so the
+ * prerender crawler discovers it. A "Case study →" affordance points to the
+ * same internal route. External links stay in the card footer. Featured
+ * projects receive a subtle accent left border marker.
  * Dependencies: preact, ~/shared/Card, ~/shared/Tag, ~/content/types
  */
 
@@ -44,8 +46,8 @@ function renderLink(link: LinkItem): JSX.Element {
 }
 
 export function ProjectCard({ project, nameAs = "h3" }: ProjectCardProps): JSX.Element {
-  const firstLink = project.links[0];
   const Heading = nameAs;
+  const detailRoute = `/projects/${project.id}`;
 
   return (
     <Card
@@ -53,17 +55,9 @@ export function ProjectCard({ project, nameAs = "h3" }: ProjectCardProps): JSX.E
     >
       <header class="project-card__header">
         <Heading class="project-card__name">
-          {firstLink ? (
-            <a
-              href={firstLink.href}
-              class="project-card__name-link"
-              rel="noreferrer noopener"
-            >
-              {project.name}
-            </a>
-          ) : (
-            project.name
-          )}
+          <a href={detailRoute} class="project-card__name-link">
+            {project.name}
+          </a>
         </Heading>
         {project.year && (
           <time class="project-card__year" dateTime={project.year}>
@@ -104,6 +98,12 @@ export function ProjectCard({ project, nameAs = "h3" }: ProjectCardProps): JSX.E
           ))}
         </footer>
       )}
+
+      <footer class="project-card__case-study" aria-label="Case study link">
+        <a href={detailRoute} class="project-card__case-study-link" aria-label={`Read ${project.name} case study`}>
+          Case study →
+        </a>
+      </footer>
     </Card>
   );
 }

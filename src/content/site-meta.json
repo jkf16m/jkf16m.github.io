@@ -5,6 +5,26 @@
   },
   "/projects": {
     "title": "Projects — José Daniel Flores Morales",
-    "description": "Public project portfolio: MCP workflow server, spec-driven code generation, a from-scratch coding agent CLI, and game mods built in C# and Java."
+    "description": "Public project portfolio: MCP Workflows, Spec-Driven Code Generation, Personal Coding Agent CLI, and game mods built in C# and Java."
+  },
+  "/projects/mcp-workflows": {
+    "title": "MCP Workflows — José Daniel Flores Morales",
+    "description": "Dynamic workflow management for AI coding agents via Model Context Protocol."
+  },
+  "/projects/spec-driven-code-generation": {
+    "title": "Spec-Driven Code Generation Engine — José Daniel Flores Morales",
+    "description": "Single-source-of-truth backend generation from structured specifications."
+  },
+  "/projects/personal-coding-agent-cli": {
+    "title": "Personal Coding Agent CLI — José Daniel Flores Morales",
+    "description": "From-scratch coding agent with LLM loop, tool execution, and context management."
+  },
+  "/projects/terraria-parry-mod": {
+    "title": "Parry Mechanic (Terraria) — José Daniel Flores Morales",
+    "description": "Parry combat mod for Terraria, published on the Steam Workshop."
+  },
+  "/projects/minecraft-depth-difficulty-mod": {
+    "title": "Harder Abyss (Minecraft) — José Daniel Flores Morales",
+    "description": "Depth-based difficulty datapack for Minecraft Java 1.19, published on Planet Minecraft."
   }
 }

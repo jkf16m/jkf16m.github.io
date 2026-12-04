@@ -1,14 +1,15 @@
 /**
  * Router.tsx — Client-side router with prerendering support
  *
- * Defines routes for "/" and "/projects" with a shared top navigation.
- * Uses plain <a href> links for prerender route discovery.
+ * Defines routes for "/", "/projects", and "/projects/:id" with a shared
+ * top navigation. Uses plain <a href> links for prerender route discovery.
  * Dependencies: preact, preact-iso, ~/features/home, ~/features/projects
  */
 
 import { Router as IsoRouter, Route } from "preact-iso/router";
 import { HomePage } from "~/features/home";
 import { ProjectsPage } from "~/features/projects";
+import { ProjectDetailPage } from "~/features/projects/detail";
 
 function Nav() {
   return (
@@ -29,6 +30,7 @@ export function Router() {
         <IsoRouter>
           <Route path="/" component={HomePage} />
           <Route path="/projects" component={ProjectsPage} />
+          <Route path="/projects/:id" component={ProjectDetailPage} />
         </IsoRouter>
       </main>
     </>
