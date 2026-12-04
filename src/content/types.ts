@@ -70,6 +70,25 @@ export interface Profile {
   links: LinkItem[];
 }
 
+export interface WorkSystem {
+  /** Stable kebab-case identifier. */
+  id: string;
+  /** Generic display name (no client/product names). */
+  name: string;
+  /** One line: sector + scale context. */
+  context: string;
+  /** The business/technical problem being solved. */
+  problem: string;
+  /** Architectural and procedural approach taken. */
+  approach: string;
+  /** Technology stack tokens. */
+  stack: string[];
+  /** 2–4 outcome bullets; no invented metrics. */
+  outcomes: string[];
+  /** Always "private" — codebases are not public. */
+  visibility: "private";
+}
+
 export interface SiteContent {
   profile: Profile;
   skills: SkillGroup[];

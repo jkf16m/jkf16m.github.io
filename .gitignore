@@ -1,6 +1,9 @@
 node_modules
 cv.md
 
+# Private research (never public)
+odd/research/
+
 # Build
 dist/
 docs/

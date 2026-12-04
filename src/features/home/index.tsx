@@ -1,10 +1,10 @@
 /**
  * index.tsx — Home page entry point
  *
- * Composes Hero, Goals, Skills, Featured Work, Experience, and Contact sections.
+ * Composes Hero, Goals, Skills, Featured Work, Experience, Professional Work, and Contact sections.
  * Imports layout CSS from ./home.css. Sets SEO for the root route.
  * Dependencies: preact, ~/shared (Seo, ProjectCard), ~/content, ./Hero, ./Goals, ./Skills,
- * ./Experience, ./Contact, ./home.css
+ * ./Experience, ./ProfessionalWork, ./Contact, ./home.css
  */
 
 import { h } from "preact";
@@ -15,6 +15,7 @@ import { Hero } from "./Hero";
 import { Goals } from "./Goals";
 import { Skills } from "./Skills";
 import { Experience } from "./Experience";
+import { ProfessionalWork } from "./ProfessionalWork";
 import { Contact } from "./Contact";
 import "./home.css";
 
@@ -55,6 +56,7 @@ export function HomePage(): JSX.Element {
         </div>
       </section>
       <Experience />
+      <ProfessionalWork />
       <Contact />
     </>
   );
