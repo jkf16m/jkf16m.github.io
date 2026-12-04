@@ -67,12 +67,14 @@ export interface SiteContent { profile: Profile; skills: SkillGroup[]; projects:
 
 | ID | Task | Specs | Route | Commit |
 | --- | --- | --- | --- | --- |
-| T1 | Scaffold: branch tree, deps (`preact`, `preact-iso` only), vite prerender config, `index.html`, `main.tsx`, `App.tsx` shell + router, `styles.css` tokens, deploy workflow, remove old worker/tailwind/three tree | S1,S2,S3,S7,S8 | writer | `feat: scaffold preact prerendered portfolio shell` |
-| T2 | Content module: types + `content` data extracted from CV JSONs with the S4 publish filter | S4,S5 | writer | `feat: add portfolio content module` |
-| T3 | Home page: hero, about/goals, skills, featured projects, experience, contact sections | S5,S6 | writer | `feat: build prerendered home page` |
-| T4 | Projects page: full grid + project card component | S5,S6 | writer | `feat: add projects page` |
-| T5 | Verify: `pnpm build` green, prerendered HTML contains real content per route, no console-visible hydration mismatch, perf sanity (< 40KB JS gzip on `/`) | S2,S7 | verify | — |
-| T6 | README + AGENTS.md module map refresh | S8 | parent | `docs: document portfolio v2 structure` |
+| T1 | Scaffold: branch tree, deps (`preact`, `preact-iso` only), vite prerender config, `index.html`, `main.tsx`, `App.tsx` shell + router, `styles.css` tokens, deploy workflow, remove old worker/tailwind/three tree | S1,S2,S3,S7,S8 | writer | `00cf139` |
+| T2 | Content module: types + `content` data extracted from CV JSONs with the S4 publish filter | S4,S5 | writer | `00cf139` |
+| T3 | Home page: hero, about/goals, skills, featured projects, experience, contact sections | S5,S6 | writer | `00cf139` |
+| T4 | Projects page: full grid + project card component | S5,S6 | writer | `00cf139` |
+| T5 | Verify: `pnpm build` green, prerendered HTML contains real content per route, no console-visible hydration mismatch, perf sanity (< 40KB JS gzip on `/`) | S2,S7 | verify | `00cf139` |
+| T6 | README + AGENTS.md module map refresh | S8 | parent | `00cf139` |
+| T7 | Post-build head injection + privacy/content smoke check, wired into `pnpm build` | S2,S3,S4 | parent | `00cf139` |
+| T8 | Retired Cloudflare worker sources removed from the tree | S3 | parent | `1122157` |
 
 ## Log
 
@@ -83,3 +85,11 @@ L2: The cited data path `~/projects/cv/builder/cvs` does not exist; CV data live
 L3 (user, choice UI): uncommitted hero-redesign WIP on `main` discarded before branching — "Discard the WIP". Branch `feat/portfolio-v2` created from `main`.
 
 L4: Storybook `.stories.tsx` requirement from the root AGENTS.md is deferred for this rebuild (no Storybook dependency added); reported as a known deviation, not silently dropped.
+
+L5: Identity resolved by the user: the public name is "José Daniel Flores Morales" (option "José Daniel Flores Morales (from the CV)"). The previous site's `Jekabs F.` branding survives nowhere.
+
+L6: Integration defects found after the parallel writers and fixed by the parent: `Section` generated its title id with `Math.random()` (hydration mismatch) — now derived from the caller id; `.reveal` hid content without JS — now gated behind a `.js` class set by an inline head script; the content writer had invented project years absent from `base.json` — removed; the projects page had no `h1` and skipped to `h3` — `Section.titleAs` and `ProjectCard.nameAs` added; external project name links and the projects footer link lacked `rel`; `Contact` rendered two consecutive `h2`; `prerender-head.mjs` missed meta tags because the template writes `content="…" />` with a trailing space — regex relaxed and wired into `pnpm build`.
+
+L7: Native review of this candidate could not run: `gentle_review inspect` returned a provider stop with `managed_assets_outdated`, whose only continuation is `gentle-ai sync --agent pi` (harness maintenance outside the repo). The provider projection was also the whole `origin/main..HEAD` divergence (cv/, worker, .pi/ from earlier commits), not this feature. Review left unrun and reported; no sync or reset performed without explicit authorization.
+
+L8: Delivery state: work committed on `feat/portfolio-v2` (`00cf139`, `1122157`). Push, PR and merge remain the user's decisions. Local-only leftovers intentionally not committed: `PLAN.md`, five prior `odd/tasks/*.md` files, and `worker/.dev.vars` plus `worker/.wrangler/**` (the old worker's local secrets/cache directory — recommended for deletion by the user).
