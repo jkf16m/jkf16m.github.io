@@ -233,16 +233,30 @@ export const content: SiteContent = {
     },
     {
       id: "terraria-parry-mod",
-      name: "Terraria Parry Mod",
-      tagline: "Skill-based parry mechanic mod for Terraria (tModLoader)",
+      name: "Parry Mechanic (Terraria)",
+      tagline: "Parry combat mod for Terraria, published on the Steam Workshop",
       summary:
-        "A combat mod that adds a parry mechanic to Terraria: a well-timed block window reflects damage and staggers the attacker, rewarding skillful play. Tuned timing windows and rewards across enemy tiers through playtesting.",
-      stack: ["C#", "tModLoader"],
+        "A tModLoader mod that adds a parry keybind to Terraria: parry an enemy and the follow-up delay scales with how accurate the timing was. Built around a main mechanic plus optional feature modules behind gameplay and visual config flags, including an experimental Critical Zenith system that opens a short window for a weapon-damage-plus-health-percentage hit if you keep the Heightened Senses state alive.",
+      stack: ["C#", "tModLoader", "Steam Workshop"],
       highlights: [
-        "Authored a combat mod adding a parry mechanic: well-timed blocks reflect damage and stagger attackers.",
-        "Tuned parry timing windows and rewards across enemy tiers so the mechanic stays powerful without trivializing combat, iterating with playtesting feedback.",
+        "Shipped on the Steam Workshop as Parry Mechanic (tModLoader 1.4.4): 3,181 current subscribers, 8,584 unique visitors and 46 ratings.",
+        "Designed the parry loop around timing accuracy — a cleaner parry leaves a shorter cooldown — so skill, not spam, controls the tempo.",
+        "Built Critical Zenith as an experimental feature behind a gameplay config flag: a Heightened Senses state, a short execution window, and loss of focus on a hit, an early swing, or another parry.",
+        "Kept every non-core feature behind a config flag (gameplay and visual configs, Mana Veil particles, Strained Reflexes debuff) so players can strip the mod down to the base mechanic.",
       ],
-      links: [],
+      links: [
+        {
+          label: "Steam Workshop",
+          href: "https://steamcommunity.com/sharedfiles/filedetails/?id=3408303972",
+          kind: "site",
+        },
+        {
+          label: "Source (MIT)",
+          href: "https://github.com/jkf16m/terraria-parry-mechanic-mod",
+          kind: "github",
+        },
+      ],
+      year: "2025",
       featured: false,
     },
     {
