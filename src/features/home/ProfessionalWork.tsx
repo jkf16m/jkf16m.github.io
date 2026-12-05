@@ -1,8 +1,10 @@
 // src/features/home/ProfessionalWork.tsx
-// Professional systems section — renders anonymized case studies from private work.
-// Responsibilities: Section with eyebrow "Non-public work", title "Professional systems",
-// lede explaining codebases are private, and a card per system using Card + Tag.
-// No external links. One Reveal wrapper for the section.
+// Professional systems section — renders anonymized case studies from client/employer work.
+// Responsibilities: Section with eyebrow "Client & employer work (anonymized)", title
+// "Professional systems", lede stating these are production systems delivered for clients
+// and employers with sector/problem/approach/outcomes described and code/client names
+// withheld under confidentiality. One card per system using Card + Tag. No external links.
+// One Reveal wrapper for the section.
 // Dependencies: preact, ~/shared (Section, Card, Tag, Reveal), ~/content/work, ./home.css
 
 import { h } from "preact";
@@ -46,7 +48,7 @@ function SystemCard({ system }: { system: typeof workSystems[0] }): JSX.Element 
         </div>
       </div>
       <footer className="work-card-footer">
-        <span className="work-card-visibility">Private codebase — not linkable</span>
+        <span className="work-card-visibility">Private codebase (client-owned) — details available on request</span>
       </footer>
     </Card>
   );
@@ -58,12 +60,13 @@ export function ProfessionalWork(): JSX.Element {
       <Section
         id="professional"
         className="professional-work"
-        eyebrow="Non-public work"
+        eyebrow="Client & employer work (anonymized)"
         title="Professional systems"
         lede={
           <>
-            These codebases are private (client/employer owned) so only the work is described —
-            no repositories, no links.
+            These are production systems delivered for clients and employers. Sector, problem,
+            approach, and outcomes are described; code and client names are withheld under
+            confidentiality.
           </>
         }
         aria-labelledby="professional-title"

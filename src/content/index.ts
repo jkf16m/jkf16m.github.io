@@ -8,10 +8,11 @@ import type { SiteContent } from "~/content/types";
 export const content: SiteContent = {
   profile: {
     name: "José Daniel Flores Morales",
-    headline: "Fullstack engineer — React · .NET · Azure · AI tooling",
+    headline:
+      "Fullstack engineer — AI developer tooling and OXXO GAS's national voucher platform (React · .NET · Azure)",
     location: "Apodaca, NL, México",
     summary:
-      "Software developer with 5+ years building production systems across React Native, ASP.NET Core, and Azure — from Oracle SCM data platforms to OXXO GAS's national voucher platform. Guided small development teams as temporary lead. Bilingual (EN/ES) with a track record of measurable business impact.",
+      "Built OXXO GAS's national voucher platform across 500+ stations. 5+ years shipping production systems across React Native, ASP.NET Core, and Azure.",
     goals: [
       "Lead technical architecture for scalable, maintainable systems.",
       "Design and deliver AI-assisted developer tooling that accelerates delivery.",

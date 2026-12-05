@@ -20,8 +20,8 @@ export function Hero({ className = "" }: HeroProps) {
 
   // Derive stat counts from content
   const roleCount = content.roles.length;
-  const skillCategoryCount = content.skills.length;
   const projectCount = content.projects.length;
+  const stationScale = 500; // from Hunika role: "500+ stations" (OXXO GAS Go Vale platform)
 
   // Derive status line from profile (availability/current-role signal)
   // Uses the most recent role's title/company as the current signal
@@ -50,8 +50,11 @@ export function Hero({ className = "" }: HeroProps) {
           </div>
           <p class="hero-summary">{profile.summary}</p>
           <div class="hero-ctas">
-            <a href="/projects" class="hero-cta primary">
-              View projects
+            <a href="/projects/mcp-workflows/" class="hero-cta primary">
+              View case study
+            </a>
+            <a href="/projects" class="hero-cta secondary">
+              All projects
             </a>
             <a
               href={profile.links.find((l) => l.kind === "github")?.href ?? "#"}
@@ -78,12 +81,12 @@ export function Hero({ className = "" }: HeroProps) {
             <span class="stat-label">Roles</span>
           </div>
           <div class="stat">
-            <span class="stat-value" aria-label={`${skillCategoryCount} skill categories`}>{skillCategoryCount}</span>
-            <span class="stat-label">Skill categories</span>
+            <span class="stat-value" aria-label={`${stationScale}+ stations served`}>{stationScale}+</span>
+            <span class="stat-label">Stations served</span>
           </div>
           <div class="stat">
-            <span class="stat-value" aria-label={`${projectCount} public projects`}>{projectCount}</span>
-            <span class="stat-label">Public projects</span>
+            <span class="stat-value" aria-label={`${projectCount} public projects shipped`}>{projectCount}</span>
+            <span class="stat-label">Projects shipped</span>
           </div>
         </aside>
       </Reveal>
